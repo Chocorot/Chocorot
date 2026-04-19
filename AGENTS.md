@@ -14,6 +14,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ### Readability & Structure
 - **Keep It Small**: Divide large code blocks into small, focused functions for better maintainability.
 - **Flatten Logic**: Minimize nested `if`, `switch`, and `for` loops. Use **Early Returns** to reduce indentation and improve clarity.
+- **Zero Waste Policy**: Dead code is forbidden. Absolutely no unused variables, functions, or imports. If it isn't used, delete it.
 
 ## 2. Core Technologies
 ### Tailwind CSS: Stick to the Scale
@@ -44,3 +45,24 @@ This project is built with `next-intl` and requires strict SEO standards for a g
 ### 3. SEO Discovery
 - **Sitemap**: If adding a new top-level route, ensure it's added to the `paths` array in `src/app/sitemap.ts`.
 - **Shell Management**: The `<html>` and `<body>` tags live in `src/app/[locale]/layout.tsx` to support the dynamic `lang` attribute. Do not move them back to the root layout.
+
+## 4. Performance & Speed
+This project targets a **100/100 Mobile Performance Score**.
+
+### Static Site Generation (SSG)
+- **Mandatory Static**: Any page that can be static MUST be static. 
+- **SSG Exports**: Always implement `generateStaticParams` in `layout.tsx` and dynamic `[slug]` pages. 
+- **Static Markers**: Set `export const dynamicParams = false` to ensure build-time generation.
+
+### Instant Navigation
+- **Smart Prefetching**: Use the debounced `onMouseEnter` prefetch strategy (80ms delay) in navigation components to eliminate perceived latency.
+- **Asset Caching**: Maintain aggressive `Cache-Control` headers in `next.config.ts` for all hashed assets.
+
+## 5. Design & User Experience
+### Theme & Visuals
+- **Dual-Theme Support**: Every UI element must be designed and tested for both **Light and Dark modes**.
+- **Minecraft Aesthetic**: Maintain the "Monocraft" font and pixel-perfect design system.
+
+### Responsiveness
+- **Mobile-First**: Design for a budget mobile device first. Ensure all interactive elements have appropriate touch targets.
+- **Fluid Layout**: Use logical spacing tokens. Transitions must be fluid via `framer-motion` without causing layout thrashing.
