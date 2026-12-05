@@ -89,7 +89,7 @@ function ModeMenu(): ReactElement {
     <DropdownMenu>
       <DropdownMenuTrigger className="lcd-menubar__trigger" aria-label={t('mode')}>
         <PixelIcon name={modeIcons[mode]} />
-        <span className="site-nav-label"> {t('mode')}</span>
+        <span className="site-nav-label">{t('mode')}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <ModeItems />
@@ -105,7 +105,7 @@ function LanguageMenu(): ReactElement {
     <DropdownMenu>
       <DropdownMenuTrigger className="lcd-menubar__trigger" aria-label={t('language')}>
         <PixelIcon name="globe" />
-        <span className="site-nav-label"> {languageNames[locale]}</span>
+        <span className="site-nav-label">{languageNames[locale]}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <LanguageItems />

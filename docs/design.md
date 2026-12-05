@@ -58,7 +58,7 @@ Its rules are in `node_modules/@chocorot/lcdesign/docs/design-rules.md` (shipped
   (true black on white, it has to scan). Both sit in an LCD frame (`.site-swatch`).
 
 ## Package
-From npm: `"@chocorot/lcdesign": "^1.0.1"` (public, no token needed). It is source-only
+From npm: `"@chocorot/lcdesign": "^1.0.2"` (public, no token needed). It is source-only
 (TS + CSS), so `next.config.ts` lists it in `transpilePackages`. To try unreleased LCDesign
 changes locally, temporarily use `file:../LCDesign` and set `turbopack.root` to the parent
 folder (Turbopack doesn't resolve files outside its root); never commit that.
