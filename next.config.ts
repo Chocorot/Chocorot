@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import path from 'node:path';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin();
@@ -9,11 +8,6 @@ const nextConfig: NextConfig = {
   compress: true,
   // @chocorot/lcdesign is source-only (TS + CSS): Next compiles it.
   transpilePackages: ['@chocorot/lcdesign'],
-  turbopack: {
-    // The package is linked from ../LCDesign (file: dependency); Turbopack only
-    // resolves files inside its root, so the root is the folder holding both.
-    root: path.join(__dirname, '..'),
-  },
   async headers() {
     return [
       {

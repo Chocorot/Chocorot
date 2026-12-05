@@ -21,8 +21,8 @@ export function SocialsView(): ReactElement {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {socialLinks.map((social) => (
-          <Card key={social.platform} className="flex flex-col">
-            <CardBody className="grow">
+          <Card key={social.platform}>
+            <CardBody className="h-full">
               <div className="flex h-full flex-col gap-3">
                 <Heading level={2}>{t(`platforms.${social.platform}`)}</Heading>
                 <Text className="site-muted">{social.handle}</Text>

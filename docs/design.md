@@ -1,8 +1,8 @@
 # Design: the LCD look
 
-The whole site is drawn with [`@chocorot/lcdesign`](../../LCDesign) (LCDesign): an
+The whole site is drawn with [`@chocorot/lcdesign`](https://www.npmjs.com/package/@chocorot/lcdesign) (LCDesign): an
 STN LCD panel with 1-bit Mac UI, two colours per theme, Monocraft type.
-Its rules are in `LCDesign/docs/design-rules.md`; read them before any visual change.
+Its rules are in `node_modules/@chocorot/lcdesign/docs/design-rules.md` (shipped with the package); read them before any visual change.
 
 ## How it is wired
 - **One screen.** `src/components/lcd/SiteDisplay.tsx` wraps every locale page in
@@ -38,11 +38,11 @@ Its rules are in `LCDesign/docs/design-rules.md`; read them before any visual ch
 - Real colour only where it is the content: the colour picker swatch and the Q-art drawing
   (true black on white, it has to scan). Both sit in an LCD frame (`.site-swatch`).
 
-## Package link (temporary)
-`package.json` has `"@chocorot/lcdesign": "file:../LCDesign"`, so `next.config.ts` sets
-`turbopack.root` to the parent folder. **Firebase App Hosting builds will fail** until the
-package is published to GitHub Packages and the dependency becomes `^0.1.0` (plus `.npmrc`
-and a read token for the build). After that, drop `turbopack.root`.
+## Package
+From npm: `"@chocorot/lcdesign": "^1.0.0"` (public, no token needed). It is source-only
+(TS + CSS), so `next.config.ts` lists it in `transpilePackages`. To try unreleased LCDesign
+changes locally, temporarily use `file:../LCDesign` and set `turbopack.root` to the parent
+folder (Turbopack doesn't resolve files outside its root); never commit that.
 
 ## Known
 - Dev only: switching language logs "Encountered a script tag while rendering React
