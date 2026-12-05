@@ -44,28 +44,11 @@ html[data-lcd-mode] {
   width: calc(var(--lcd-px) * 7);
 }
 
-.site-phone-menu {
-  max-height: 70dvh;
-  overflow-y: auto;
-}
-
-.site-desktop-only {
-  display: inline-flex;
-  align-items: center;
-}
-
-.site-phone-only {
-  display: none;
-}
-
-@media (max-width: 47.99rem) {
-  .site-nav .lcd-menubar__links,
-  .site-desktop-only {
+/* Narrow bar (the package's NavBar container, same point where links fold into Menu):
+   the display and language menus show only their icons. */
+@container lcd-navbar (max-width: 32em) {
+  .site-nav-label {
     display: none;
-  }
-
-  .site-phone-only {
-    display: inline-flex;
   }
 }
 

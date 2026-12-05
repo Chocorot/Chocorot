@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
 import { LCDProvider, LCDScreen } from '@chocorot/lcdesign';
-import { defaultDisplaySettings } from '@/lib/display-settings';
+import { SITE_THEME, defaultDisplaySettings } from '@/lib/display-settings';
 
 interface StandaloneScreenProps {
   lang: string;
@@ -9,10 +9,11 @@ interface StandaloneScreenProps {
 
 /**
  * Full document for pages outside the locale layout (root 404, global error):
- * the default theme, no saved settings, centred content.
+ * the site theme and default mode, no saved settings, centred content.
  */
 export function StandaloneScreen({ lang, children }: StandaloneScreenProps): ReactElement {
-  const { theme, mode } = defaultDisplaySettings;
+  const theme = SITE_THEME;
+  const { mode } = defaultDisplaySettings;
   return (
     <html lang={lang} data-lcd-theme={theme} data-lcd-mode={mode}>
       <body>

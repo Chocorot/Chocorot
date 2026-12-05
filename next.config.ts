@@ -4,7 +4,7 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ['127.0.0.1', '192.168.0.6'],
+  allowedDevOrigins: ['127.0.0.1', '192.168.8.23', '0.0.0.0'],
   compress: true,
   // @chocorot/lcdesign is source-only (TS + CSS): Next compiles it.
   transpilePackages: ['@chocorot/lcdesign'],

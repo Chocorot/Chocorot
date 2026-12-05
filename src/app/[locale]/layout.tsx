@@ -12,7 +12,7 @@ import { AuthProvider } from "@/components/Firebase/AuthContext";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SiteDisplay } from "@/components/lcd/SiteDisplay";
 import { DisplayBootScript } from "@/components/lcd/DisplayBootScript";
-import { defaultDisplaySettings } from "@/lib/display-settings";
+import { SITE_THEME, defaultDisplaySettings } from "@/lib/display-settings";
 
 export function generateStaticParams(): { locale: string }[] {
   return routing.locales.map((locale) => ({ locale }));
@@ -43,7 +43,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      data-lcd-theme={defaultDisplaySettings.theme}
+      data-lcd-theme={SITE_THEME}
       data-lcd-mode={defaultDisplaySettings.mode}
       suppressHydrationWarning
     >
@@ -66,7 +66,7 @@ export default async function LocaleLayout({
             />
             <SiteDisplay bootScript={<DisplayBootScript />}>
               <Navbar />
-              <main className="flex w-full grow flex-col items-center px-4 py-12">
+              <main className="flex min-h-dvh w-full grow flex-col items-center px-4 py-12">
                 {children}
               </main>
               <Footer />

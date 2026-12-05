@@ -41,17 +41,8 @@
     "socials": "SNS",
     "loading": "読み込み中...",
     "menu": "メニュー",
-    "display": "表示",
-    "theme": "テーマ",
     "mode": "モード",
     "language": "言語",
-    "themes": {
-      "green": "グリーン",
-      "blue": "ブルー",
-      "navy": "ネイビー",
-      "amber": "アンバー",
-      "mono": "モノ"
-    },
     "modes": {
       "light": "ライト",
       "dark": "ダーク",
@@ -59,10 +50,26 @@
     }
   },
   "Portfolio": {
-    "title_desc": "GitHub 上の活動。ライブラリから実験的なツールまで、私の作品集です。",
+    "title_desc": "作ったもの：UI キット、ライブラリ、実験的なツール。",
     "loading_repos": "GitHub リポジトリを取得中...",
     "empty": "リポジトリが見つからないか、読み込み中です...",
-    "no_description": "説明はありません。"
+    "no_description": "説明はありません。",
+    "repos_title": "GitHub リポジトリ",
+    "lcdesign": {
+      "section_title": "注目：LCDesign",
+      "tagline": "このサイト全体がこれで動いています。",
+      "pitch": "LCDesign は、どんな Web アプリも昔の STN 液晶パネルに変える React UI キットです。携帯ゲーム機、16x2 キャラクター液晶、1-bit の Macintosh。本物のピクセルグリッドと消灯ピクセルの残像、2 色テーマ、そして反転液晶のように画面ごと切り替わるダークモード。ショーケースで全コンポーネントを実際に触ってみてください。",
+      "highlights": {
+        "themes": "5 テーマ + カスタム",
+        "components": "30 以上のコンポーネント",
+        "modes": "ライト / ダーク反転",
+        "react": "React 19 · Next.js"
+      },
+      "cta": "ショーケースを見る",
+      "screen_label": "LCDesign プレビュー",
+      "screen_status": "ショーケース準備完了",
+      "screen_cta": "スタート"
+    }
   },
   "About": {
     "title": "私について",

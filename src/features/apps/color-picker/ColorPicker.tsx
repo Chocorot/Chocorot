@@ -67,7 +67,7 @@ function colorFormats(hex: string): ColorFormat[] {
 export function ColorPicker(): ReactElement {
   const t = useTranslations('Apps.ColorStudio');
   const common = useTranslations('Common');
-  const [color, setColor] = useState<string>('#2448d8');
+  const [color, setColor] = useState<string>('#0c1434');
 
   const copyValue = async (value: string): Promise<void> => {
     await navigator.clipboard.writeText(value);

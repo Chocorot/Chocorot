@@ -63,7 +63,7 @@ The UI is the LCD design package `@chocorot/lcdesign`. Read `docs/design.md` bef
 
 ### Theme & Visuals
 - **Package components only**: build UI from `@chocorot/lcdesign` (`Heading`, `Text`, `Window`, `Card`, `Button`, `PixelIcon`, ...). No icon libraries, no Tailwind colours or font sizes; Tailwind is for layout, and its spacing unit is one LCD pixel.
-- **Two colours**: every theme is panel + ink, light and dark swap them. Test changes in light and dark and in at least two themes (Display menu).
+- **Two colours**: the site is always the Navy theme (panel + ink); light and dark swap them. Visitors can only change the mode, so test changes in light and dark (Mode menu).
 - **Monocraft**: comes from the package CSS. Don't add `next/font` or font files.
 
 ### Responsiveness
