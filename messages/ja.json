@@ -39,12 +39,30 @@
     "apps": "アプリ",
     "websites": "ウェブサイト",
     "socials": "SNS",
-    "loading": "読み込み中..."
+    "loading": "読み込み中...",
+    "menu": "メニュー",
+    "display": "表示",
+    "theme": "テーマ",
+    "mode": "モード",
+    "language": "言語",
+    "themes": {
+      "green": "グリーン",
+      "blue": "ブルー",
+      "navy": "ネイビー",
+      "amber": "アンバー",
+      "mono": "モノ"
+    },
+    "modes": {
+      "light": "ライト",
+      "dark": "ダーク",
+      "system": "システム"
+    }
   },
   "Portfolio": {
     "title_desc": "GitHub 上の活動。ライブラリから実験的なツールまで、私の作品集です。",
     "loading_repos": "GitHub リポジトリを取得中...",
-    "empty": "リポジトリが見つからないか、読み込み中です..."
+    "empty": "リポジトリが見つからないか、読み込み中です...",
+    "no_description": "説明はありません。"
   },
   "About": {
     "title": "私について",
@@ -100,7 +118,8 @@
       "characters": "{count} 文字",
       "play": "シーケンスを再生",
       "manual": "手動ビープ",
-      "tip": "ヒント: 「手動ビープ」を長押しすると音が鳴ります。「シーケンスを再生」をクリックすると、入力したテキストがモールス信号で流れます。"
+      "tip": "ヒント: 「手動ビープ」を長押しすると音が鳴ります。「シーケンスを再生」をクリックすると、入力したテキストがモールス信号で流れます。",
+      "clear": "テキストを消去"
     },
     "PiDisplay": {
       "copy": "πをコピー",
@@ -114,7 +133,8 @@
       "clicks": "クリック数",
       "reset": "スコアをリセット",
       "reset_confirm": "スコアをリセットしてもよろしいですか？",
-      "saved": "スコアはブラウザに保存されます"
+      "saved": "スコアはブラウザに保存されます",
+      "cancel": "キャンセル"
     },
     "ColorStudio": {
       "title": "Color Studio",
@@ -137,7 +157,10 @@
       "confirm": "はい、クリアする",
       "export_image": "画像を書き出し",
       "saved": "保存されました",
-      "save_error": "保存に失敗しました"
+      "save_error": "保存に失敗しました",
+      "version": "バージョン {number}",
+      "version_picker": "QR コードのバージョン",
+      "draw_hint": "左クリック：描く · 右クリック：消す"
     }
   },
   "Socials": {
@@ -180,5 +203,9 @@
   "Footer": {
     "text": "Chocorot による制作",
     "all_rights": "All rights reserved."
+  },
+  "AppDetail": {
+    "back": "アプリ一覧に戻る",
+    "note": "これは Chocorot のために作った実験的なミニアプリです。フィードバックや提案はいつでも歓迎します。"
   }
 }

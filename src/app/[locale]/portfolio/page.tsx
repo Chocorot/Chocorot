@@ -1,11 +1,14 @@
-import { Portfolio } from '@/features/portfolio/Portfolio';
+import type { Metadata } from 'next';
+import type { ReactElement } from 'react';
 import { Suspense } from 'react';
 import { useTranslations } from 'next-intl';
+import { Spinner, Text } from '@chocorot/lcdesign';
+import { Portfolio } from '@/features/portfolio/Portfolio';
 import { getTranslations } from 'next-intl/server';
 import { generateLocalizedMetadata } from '@/lib/seo';
 import { Breadcrumb } from '@/components/SEO/Breadcrumb';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
@@ -17,12 +20,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default function PortfolioPage() {
+export default function PortfolioPage(): ReactElement {
   const t = useTranslations('Portfolio');
   const nt = useTranslations('Navigation');
 
   return (
-    <div className="py-12 w-full flex flex-col items-center px-4">
+    <div className="flex w-full flex-col items-center">
       <Breadcrumb 
         items={[
           { name: nt('home'), item: '/' },
@@ -31,8 +34,8 @@ export default function PortfolioPage() {
       />
       <Suspense fallback={
         <div className="flex flex-col items-center gap-4 py-20">
-          <div className="w-12 h-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-foreground/40 animate-pulse">{t('loading_repos')}</p>
+          <Spinner label={t('loading_repos')} />
+          <Text className="site-muted">{t('loading_repos')}</Text>
         </div>
       }>
         <Portfolio />

@@ -1,16 +1,20 @@
+import type { ReactElement, ReactNode } from "react";
+import { preload } from "react-dom";
+import monocraftCoreUrl from "@chocorot/lcdesign/fonts/Monocraft-core.woff2";
 import { IntlProvider } from "@/components/Providers";
 import { Navbar } from "@/components/molecules/Navbar";
 import { Footer } from "@/components/molecules/Footer";
 import { getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
-import { monocraft } from "@/styles/fonts";
 import { JsonLd } from "@/components/SEO/JsonLd";
-import { ThemeProvider } from "@/components/Providers";
 import { AuthProvider } from "@/components/Firebase/AuthContext";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { SiteDisplay } from "@/components/lcd/SiteDisplay";
+import { DisplayBootScript } from "@/components/lcd/DisplayBootScript";
+import { defaultDisplaySettings } from "@/lib/display-settings";
 
-export function generateStaticParams() {
+export function generateStaticParams(): { locale: string }[] {
   return routing.locales.map((locale) => ({ locale }));
 }
 
@@ -20,9 +24,9 @@ export default async function LocaleLayout({
   children,
   params,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   params: Promise<{ locale: string }>;
-}) {
+}): Promise<ReactElement> {
   const { locale } = await params;
 
   // Ensure that the incoming `locale` is valid
@@ -33,41 +37,42 @@ export default async function LocaleLayout({
   // Providing all messages to the client
   const messages = await getMessages();
 
+  // Body font (~16 KB subset): fetched with the HTML instead of after the CSS.
+  preload(monocraftCoreUrl, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   return (
     <html
       lang={locale}
+      data-lcd-theme={defaultDisplaySettings.theme}
+      data-lcd-mode={defaultDisplaySettings.mode}
       suppressHydrationWarning
-      className={`${monocraft.variable} h-full antialiased`}
     >
-      <body 
-        className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary-500/30 font-sans"
-        suppressHydrationWarning
-      >
-        <ThemeProvider>
-          <AuthProvider>
-            <IntlProvider locale={locale} messages={messages} timeZone="Asia/Kuala_Lumpur">
-              <JsonLd
-                data={{
-                  "@context": "https://schema.org",
-                  "@type": "Person",
-                  "name": "Chocorot",
-                  "url": "https://www.chocorot.net",
-                  "jobTitle": "Creative Developer",
-                  "sameAs": [
-                    "https://github.com/Chocorot",
-                    "https://youtube.com/@Chocorot"
-                  ],
-                  "description": "Personal portfolio and home for experimental apps and creative coding projects by Chocorot."
-                }}
-              />
+      <body suppressHydrationWarning>
+        <AuthProvider>
+          <IntlProvider locale={locale} messages={messages} timeZone="Asia/Kuala_Lumpur">
+            <JsonLd
+              data={{
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Chocorot",
+                "url": "https://www.chocorot.net",
+                "jobTitle": "Creative Developer",
+                "sameAs": [
+                  "https://github.com/Chocorot",
+                  "https://youtube.com/@Chocorot"
+                ],
+                "description": "Personal portfolio and home for experimental apps and creative coding projects by Chocorot."
+              }}
+            />
+            <SiteDisplay bootScript={<DisplayBootScript />}>
               <Navbar />
-              <main className="flex-grow flex flex-col items-center justify-center p-4 pt-24">
+              <main className="flex w-full grow flex-col items-center px-4 py-12">
                 {children}
               </main>
               <Footer />
-            </IntlProvider>
-          </AuthProvider>
-        </ThemeProvider>
+            </SiteDisplay>
+          </IntlProvider>
+        </AuthProvider>
         {process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID} debugMode={false} />
         )}

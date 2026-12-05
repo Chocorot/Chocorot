@@ -39,14 +39,32 @@
     "apps": "Apps",
     "websites": "Websites",
     "socials": "Socials",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "menu": "Menu",
+    "display": "Display",
+    "theme": "Theme",
+    "mode": "Mode",
+    "language": "Language",
+    "themes": {
+      "green": "Green",
+      "blue": "Blue",
+      "navy": "Navy",
+      "amber": "Amber",
+      "mono": "Mono"
+    },
+    "modes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
   },
   "Portfolio": {
     "title_desc": "A collection of my work on GitHub, from libraries to experimental tools.",
     "loading_repos": "Fetching GitHub repositories...",
     "empty": "Nothing found or still loading...",
     "loading_error": "Failed to load repositories.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "no_description": "No description provided."
   },
   "About": {
     "title": "About Me",
@@ -102,7 +120,8 @@
       "characters": "{count} characters",
       "play": "Play Sequence",
       "manual": "Manual Beep",
-      "tip": "Tip: Press and hold \"Manual Beep\" to sound a tone, or click \"Play Sequence\" to hear your text in Morse Code."
+      "tip": "Tip: Press and hold \"Manual Beep\" to sound a tone, or click \"Play Sequence\" to hear your text in Morse Code.",
+      "clear": "Clear text"
     },
     "PiDisplay": {
       "copy": "Copy Pi",
@@ -116,7 +135,8 @@
       "clicks": "Clicks",
       "reset": "Reset Score",
       "reset_confirm": "Are you sure you want to reset your score?",
-      "saved": "Scores are saved to your browser"
+      "saved": "Scores are saved to your browser",
+      "cancel": "Cancel"
     },
     "ColorStudio": {
       "title": "Color Studio",
@@ -139,7 +159,10 @@
       "confirm": "Yes, Clear It",
       "export_image": "Export Image",
       "saved": "Progress Saved",
-      "save_error": "Save Failed"
+      "save_error": "Save Failed",
+      "version": "Version {number}",
+      "version_picker": "QR code version",
+      "draw_hint": "Left click: draw · Right click: erase"
     }
   },
   "Socials": {
@@ -182,5 +205,9 @@
   "Footer": {
     "text": "Made with care by Chocorot",
     "all_rights": "All rights reserved."
+  },
+  "AppDetail": {
+    "back": "Back to Apps",
+    "note": "This is an experimental mini-app built for the Chocorot ecosystem. Feedback and suggestions are always welcome."
   }
 }

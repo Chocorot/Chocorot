@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
+import "@chocorot/lcdesign/lcd.css";
 import "@/styles/globals.css";
-import { ThemeProvider } from "@/components/Providers";
-import { AuthProvider } from "@/components/Firebase/AuthContext";
-import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.chocorot.net"),
@@ -75,6 +73,6 @@ export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
-}) {
+}): React.ReactNode {
   return children;
 }

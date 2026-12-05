@@ -1,63 +1,41 @@
-'use client';
-
-import { Repository } from '@/services/github';
-import { motion } from 'framer-motion';
-import { FaStar, FaExternalLinkAlt, FaCode } from 'react-icons/fa';
+import type { ReactElement } from 'react';
+import { useFormatter } from 'next-intl';
+import { Badge, Card, CardBody, Heading, PixelIcon, Separator, Text } from '@chocorot/lcdesign';
+import type { Repository } from '@/services/github';
 
 interface ProjectCardProps {
   repo: Repository;
-  index: number;
+  /** Shown when the repository has no description. */
+  noDescription: string;
 }
 
-export function ProjectCard({ repo, index }: ProjectCardProps) {
+/** One GitHub repository; the whole card links to it. */
+export function ProjectCard({ repo, noDescription }: ProjectCardProps): ReactElement {
+  const format = useFormatter();
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05 }}
-      whileHover={{ y: -5 }}
-      className="card-standard group flex flex-col gap-4 hover:border-primary-500/50 transition-all shadow-sm"
-    >
-      <div className="flex items-start justify-between">
-        <div className="p-3 rounded-lg bg-primary-500/10 text-primary-500 group-hover:bg-primary-600 group-hover:text-white transition-colors">
-          <FaCode className="w-6 h-6" />
-        </div>
-        <a
-          href={repo.html_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 text-foreground/30 hover:text-foreground transition-colors"
-        >
-          <FaExternalLinkAlt className="w-5 h-5" />
-        </a>
-      </div>
-
-      <div>
-        <h3 className="text-xl font-bold mb-2 group-hover:text-primary-600 transition-colors">
-          {repo.name}
-        </h3>
-        <p className="text-sm text-foreground/60 line-clamp-2 min-h-[2.5rem]">
-          {repo.description || 'No description provided.'}
-        </p>
-      </div>
-
-      <div className="mt-auto flex items-center justify-between pt-4 border-t border-border">
-        <div className="flex items-center gap-4 text-xs font-medium text-foreground/40">
-          {repo.language && (
-            <span className="flex items-center gap-1.5 text-primary-600">
-              <span className="w-2 h-2 rounded-full bg-primary-500" />
-              {repo.language}
-            </span>
-          )}
-          <span className="flex items-center gap-1">
-            <FaStar className="w-3 h-3" />
-            {repo.stargazers_count}
-          </span>
-        </div>
-        <span className="text-[10px] text-foreground/20 font-mono">
-          {new Date(repo.updated_at).toLocaleDateString()}
-        </span>
-      </div>
-    </motion.div>
+    <Card interactive asChild>
+      <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
+        <CardBody>
+          <div className="flex h-full flex-col gap-3">
+            <div className="flex items-start justify-between gap-2">
+              <Heading level={2}>{repo.name}</Heading>
+              <PixelIcon name="external" />
+            </div>
+            <Text>{repo.description || noDescription}</Text>
+            <Separator variant="dotted" className="mt-auto" />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {repo.language && <Badge>{repo.language}</Badge>}
+                <span className="flex items-center gap-1">
+                  <PixelIcon name="star" /> {repo.stargazers_count}
+                </span>
+              </div>
+              <Text className="site-muted">{format.dateTime(new Date(repo.updated_at), { dateStyle: 'medium' })}</Text>
+            </div>
+          </div>
+        </CardBody>
+      </a>
+    </Card>
   );
 }

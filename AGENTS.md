@@ -55,14 +55,17 @@ This project targets a **100/100 Mobile Performance Score**.
 - **Static Markers**: Set `export const dynamicParams = false` to ensure build-time generation.
 
 ### Instant Navigation
-- **Smart Prefetching**: Use the debounced `onMouseEnter` prefetch strategy (80ms delay) in navigation components to eliminate perceived latency.
+- **Smart Prefetching**: Use the debounced `onMouseEnter` prefetch strategy (80ms delay, `useDebouncedPrefetch`) in navigation components to eliminate perceived latency.
 - **Asset Caching**: Maintain aggressive `Cache-Control` headers in `next.config.ts` for all hashed assets.
 
 ## 5. Design & User Experience
+The UI is the LCD design package `@chocorot/lcdesign`. Read `docs/design.md` before any UI change.
+
 ### Theme & Visuals
-- **Dual-Theme Support**: Every UI element must be designed and tested for both **Light and Dark modes**.
-- **Minecraft Aesthetic**: Maintain the "Monocraft" font and pixel-perfect design system.
+- **Package components only**: build UI from `@chocorot/lcdesign` (`Heading`, `Text`, `Window`, `Card`, `Button`, `PixelIcon`, ...). No icon libraries, no Tailwind colours or font sizes; Tailwind is for layout, and its spacing unit is one LCD pixel.
+- **Two colours**: every theme is panel + ink, light and dark swap them. Test changes in light and dark and in at least two themes (Display menu).
+- **Monocraft**: comes from the package CSS. Don't add `next/font` or font files.
 
 ### Responsiveness
-- **Mobile-First**: Design for a budget mobile device first. Ensure all interactive elements have appropriate touch targets.
-- **Fluid Layout**: Use logical spacing tokens. Transitions must be fluid via `framer-motion` without causing layout thrashing.
+- **Mobile-First**: Design for a budget mobile device first (1 LCD pixel = 2 px there, no dot grid). Ensure all interactive elements have appropriate touch targets.
+- **Motion**: only the package's slow pixel response. No framer-motion, no easing transitions, no animations on containers or text.

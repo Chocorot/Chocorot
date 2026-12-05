@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useCallback, useImperativeHandle, forwardRef } from 'react';
-import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
+import { Text } from '@chocorot/lcdesign';
 
 export interface QRCanvasHandle {
   clear: () => void;
@@ -59,7 +60,8 @@ export const QRCanvas = forwardRef<QRCanvasHandle, QRCanvasProps>(({ size, onDat
   const isDrawing = useRef(false);
   const drawMode = useRef<boolean>(true); // true = black, false = white
   const lastCell = useRef<{ r: number; c: number } | null>(null);
-  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const t = useTranslations('Apps.QArtScanner');
 
   const drawWholeGrid = useCallback(() => {
     const canvas = canvasRef.current;
@@ -234,19 +236,15 @@ export const QRCanvas = forwardRef<QRCanvasHandle, QRCanvasProps>(({ size, onDat
     }
   }, [size, onDataChange, scheduleSave]);
 
+  // The drawing stays true black on white: it is the QR code and has to scan.
   return (
-    <div className="relative group">
-      <div className="absolute -inset-1 bg-gradient-to-r from-primary-500 to-indigo-500 rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
-      <motion.div 
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        className="relative bg-white rounded-xl overflow-hidden border border-border shadow-2xl"
-      >
+    <div className="flex flex-col items-center gap-3">
+      <div className="site-swatch w-full max-w-160 bg-white">
         <canvas
           ref={canvasRef}
           width={600}
           height={600}
-          className="w-full max-w-[500px] aspect-square cursor-crosshair touch-none select-none"
+          className="site-pixelated block aspect-square w-full cursor-crosshair touch-none select-none"
           onPointerDown={(e) => {
             if (e.button !== 0 && e.button !== 2) return;
             isDrawing.current = true;
@@ -262,18 +260,8 @@ export const QRCanvas = forwardRef<QRCanvasHandle, QRCanvasProps>(({ size, onDat
           }}
           onContextMenu={(e) => e.preventDefault()}
         />
-      </motion.div>
-      
-      <div className="mt-4 flex justify-center gap-6 text-[10px] font-black uppercase tracking-widest text-foreground/20">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-slate-900" />
-          Left: Draw
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-slate-200" />
-          Right: Erase
-        </div>
       </div>
+      <Text className="site-muted">{t('draw_hint')}</Text>
     </div>
   );
 });

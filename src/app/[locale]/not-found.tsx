@@ -5,13 +5,12 @@ export default function NotFoundPage() {
   const t = useTranslations('Errors.404');
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center -mt-24">
+    <div className="flex w-full grow flex-col items-center justify-center">
       <ErrorDisplay
         code="404"
         title={t('title')}
         description={t('description')}
         buttonText={t('button')}
-        variant="404"
       />
     </div>
   );

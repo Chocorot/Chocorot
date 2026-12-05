@@ -54,7 +54,7 @@ export default async function AppPage({ params }: AppPageProps) {
   const nt = await getTranslations({ locale, namespace: 'Navigation' });
 
   return (
-    <div className="flex flex-col items-center w-full">
+    <div className="flex w-full flex-col items-center">
       <Breadcrumb 
         items={[
           { name: nt('home'), item: '/' },

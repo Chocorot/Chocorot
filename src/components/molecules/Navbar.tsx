@@ -1,121 +1,191 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
-import { NavLink } from '../atoms/NavLink';
-import { ThemeToggle } from '../atoms/ThemeToggle';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { Link, usePathname } from '@/i18n/routing';
+import type { ReactElement } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  NavBar,
+  NavBrand,
+  NavLink,
+  PixelIcon,
+  lcdThemes,
+} from '@chocorot/lcdesign';
+import { Link, usePathname, useRouter } from '@/i18n/routing';
+import { routing } from '@/i18n/routing';
+import { displayModes } from '@/lib/display-settings';
+import { updateDisplaySettings, useDisplaySettings } from '@/lib/use-display-settings';
+import { useDebouncedPrefetch } from '@/hooks/useDebouncedPrefetch';
+import { ChoiceItem } from '@/components/lcd/ChoiceItem';
 
-export function Navbar() {
-  const t = useTranslations('Navigation');
-  const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
+type PageKey = 'home' | 'about' | 'apps' | 'portfolio' | 'socials';
 
-  // Close menu when route changes
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+interface SitePage {
+  href: string;
+  key: PageKey;
+}
 
-  // Prevent scrolling when menu is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen]);
+const sitePages: readonly SitePage[] = [
+  { href: '/', key: 'home' },
+  { href: '/about', key: 'about' },
+  { href: '/apps', key: 'apps' },
+  { href: '/portfolio', key: 'portfolio' },
+  { href: '/socials', key: 'socials' },
+];
 
-  const navLinks = [
-    { href: '/', label: t('home') },
-    { href: '/about', label: t('about') },
-    { href: '/apps', label: t('apps') },
-    { href: '/portfolio', label: t('portfolio') },
-    { href: '/socials', label: t('socials') },
-  ];
+/** Language names are written in their own language, so they are not translated. */
+const languageNames: Record<(typeof routing.locales)[number], string> = {
+  en: 'English',
+  zh: '中文',
+  ja: '日本語',
+};
 
+function isCurrentPage(pathname: string, href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function ThemeItems(): ReactElement {
+  const t = useTranslations('Navigation.themes');
+  const { theme } = useDisplaySettings();
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-8">
-            <Link href="/" className="group">
-              <span className="text-xl font-black group-hover:text-primary-600 transition-colors">CHOCOROT</span>
-            </Link>
-            
-            <nav className="hidden md:flex items-center gap-6">
-              {navLinks.map((link) => (
-                <NavLink key={link.href} href={link.href}>{link.label}</NavLink>
-              ))}
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="hidden md:block">
-              <ThemeToggle />
-            </div>
-            
-            {/* Mobile Menu Button - Just the icon */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-1 md:hidden transition-colors z-[110] relative text-foreground/60 hover:text-primary-600"
-              aria-label="Toggle Menu"
-            >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Menu Overlay - Outside header to fix stacking constraints */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed top-16 inset-x-0 bottom-0 bg-background/98 backdrop-blur-2xl z-[100] md:hidden flex flex-col pt-8 px-8 pb-12 gap-8 border-t border-border shadow-2xl overflow-y-auto"
-          >
-            <nav className="flex flex-col gap-6">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <Link
-                    href={link.href}
-                    className={`text-3xl font-black uppercase hover:text-primary-600 transition-colors block py-1 ${
-                      pathname === link.href ? 'text-primary-600' : 'text-foreground/80'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
-
-            <div className="mt-auto space-y-8">
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="space-y-4"
-              >
-                <div className="flex items-center justify-between p-4 rounded-md bg-foreground/5 border border-border">
-                  <span className="text-xs font-black uppercase tracking-widest text-foreground/30">Theme Settings</span>
-                  <ThemeToggle />
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {lcdThemes.map((option) => (
+        <ChoiceItem key={option.id} isCurrent={option.id === theme} onSelect={() => updateDisplaySettings({ theme: option.id })}>
+          {t(option.id)}
+        </ChoiceItem>
+      ))}
     </>
+  );
+}
+
+function ModeItems(): ReactElement {
+  const t = useTranslations('Navigation.modes');
+  const { mode } = useDisplaySettings();
+  return (
+    <>
+      {displayModes.map((option) => (
+        <ChoiceItem key={option} isCurrent={option === mode} onSelect={() => updateDisplaySettings({ mode: option })}>
+          {t(option)}
+        </ChoiceItem>
+      ))}
+    </>
+  );
+}
+
+function LanguageItems(): ReactElement {
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  return (
+    <>
+      {routing.locales.map((code) => (
+        <ChoiceItem key={code} isCurrent={code === locale} onSelect={() => router.replace(pathname, { locale: code })}>
+          {languageNames[code]}
+        </ChoiceItem>
+      ))}
+    </>
+  );
+}
+
+function DisplayMenu(): ReactElement {
+  const t = useTranslations('Navigation');
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="lcd-menubar__trigger">
+        {t('display')} <PixelIcon name="caret-down" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>{t('theme')}</DropdownMenuLabel>
+        <ThemeItems />
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>{t('mode')}</DropdownMenuLabel>
+        <ModeItems />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function LanguageMenu(): ReactElement {
+  const t = useTranslations('Navigation');
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="lcd-menubar__trigger" aria-label={t('language')}>
+        <PixelIcon name="globe" /> {languageNames[useLocale() as keyof typeof languageNames]}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <LanguageItems />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** Phones: pages, language and display settings in one menu. */
+function PhoneMenu(): ReactElement {
+  const t = useTranslations('Navigation');
+  const router = useRouter();
+  const pathname = usePathname();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="lcd-menubar__trigger">
+        {t('menu')} <PixelIcon name="menu" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="site-phone-menu">
+        {sitePages.map((page) => (
+          <ChoiceItem key={page.href} isCurrent={isCurrentPage(pathname, page.href)} onSelect={() => router.push(page.href)}>
+            {t(page.key)}
+          </ChoiceItem>
+        ))}
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>{t('language')}</DropdownMenuLabel>
+        <LanguageItems />
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>{t('theme')}</DropdownMenuLabel>
+        <ThemeItems />
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>{t('mode')}</DropdownMenuLabel>
+        <ModeItems />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** One bar on every page: brand | pages | display + language. Phones: brand | Menu. */
+export function Navbar(): ReactElement {
+  const t = useTranslations('Navigation');
+  const pathname = usePathname();
+  const { startPrefetch, cancelPrefetch } = useDebouncedPrefetch();
+
+  return (
+    <NavBar
+      className="site-nav"
+      brand={
+        <NavBrand asChild>
+          <Link href="/">CHOCOROT</Link>
+        </NavBrand>
+      }
+      end={
+        <>
+          <span className="site-desktop-only">
+            <DisplayMenu />
+            <LanguageMenu />
+          </span>
+          <span className="site-phone-only">
+            <PhoneMenu />
+          </span>
+        </>
+      }
+    >
+      {sitePages.map((page) => (
+        <NavLink key={page.href} asChild isCurrent={isCurrentPage(pathname, page.href)}>
+          <Link href={page.href} onMouseEnter={() => startPrefetch(page.href)} onMouseLeave={cancelPrefetch}>
+            {t(page.key)}
+          </Link>
+        </NavLink>
+      ))}
+    </NavBar>
   );
 }

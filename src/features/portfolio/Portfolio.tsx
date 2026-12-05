@@ -1,34 +1,32 @@
-import { getRepositories } from '@/services/github';
-import { ProjectCard } from './ProjectCard';
+import type { ReactElement } from 'react';
 import { getTranslations } from 'next-intl/server';
+import { Card, CardBody, Text } from '@chocorot/lcdesign';
+import { getRepositories } from '@/services/github';
+import { PageHeader } from '@/components/molecules/PageHeader';
+import { ProjectCard } from './ProjectCard';
 
-export async function Portfolio() {
+export async function Portfolio(): Promise<ReactElement> {
   const repos = await getRepositories('Chocorot');
   const nt = await getTranslations('Navigation');
   const t = await getTranslations('Portfolio');
 
   return (
-    <div className="w-full max-w-6xl flex flex-col gap-12 px-4">
-      <div className="mb-12 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
-          {nt('portfolio')}
-        </h1>
-        <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-          {t('title_desc')}
-        </p>
-      </div>
+    <div className="flex w-full max-w-360 flex-col gap-10">
+      <PageHeader title={nt('portfolio')} subtitle={t('title_desc')} />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {repos.length > 0 ? (
-          repos.map((repo, index) => (
-            <ProjectCard key={repo.id} repo={repo} index={index} />
-          ))
-        ) : (
-          <div className="col-span-full py-20 text-center card-standard">
-            <p className="text-foreground/40 italic">{t('empty')}</p>
-          </div>
-        )}
-      </div>
+      {repos.length > 0 ? (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {repos.map((repo) => (
+            <ProjectCard key={repo.id} repo={repo} noDescription={t('no_description')} />
+          ))}
+        </div>
+      ) : (
+        <Card>
+          <CardBody>
+            <Text className="site-muted text-center">{t('empty')}</Text>
+          </CardBody>
+        </Card>
+      )}
     </div>
   );
 }

@@ -1,56 +1,33 @@
-'use client';
-
+import type { ReactElement } from 'react';
 import { useTranslations } from 'next-intl';
-import { FaGithub, FaYoutube, FaDiscord } from 'react-icons/fa';
-import { LanguageSelector } from '../atoms/LanguageSelector';
+import { Button, Separator, Text } from '@chocorot/lcdesign';
+import { socialLinks } from '@/lib/social-links';
 
-export function Footer() {
+export function Footer(): ReactElement {
   const t = useTranslations('Footer');
+  const platformNames = useTranslations('Socials.platforms');
 
   return (
-    <footer className="w-full border-t border-border bg-background/50 py-12 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
-        <div className="flex flex-col gap-2 text-center md:text-left">
-          <span className="text-xl font-black">CHOCOROT</span>
-          <p className="text-sm text-foreground/70">
-            {t('text')}
-          </p>
-          <p className="text-xs text-foreground/60 uppercase tracking-widest">
-            © {new Date().getFullYear()} — {t('all_rights')}
-          </p>
+    <footer className="mt-auto w-full">
+      <Separator variant="dither" />
+      <div className="mx-auto flex w-full max-w-320 flex-col items-center gap-6 px-4 py-8 md:flex-row md:justify-between">
+        <div className="flex flex-col items-center gap-1 md:items-start">
+          <Text>
+            <strong>CHOCOROT</strong>
+          </Text>
+          <Text className="site-muted">{t('text')}</Text>
+          <Text className="site-muted">
+            © {new Date().getFullYear()} {t('all_rights')}
+          </Text>
         </div>
-
-        <div className="flex items-center gap-6">
-          <LanguageSelector />
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/Chocorot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-md bg-foreground/5 hover:bg-primary-500 hover:text-white transition-all"
-              aria-label="GitHub"
-            >
-              <FaGithub className="w-6 h-6" />
-            </a>
-            <a
-              href="https://youtube.com/@Chocorot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-md bg-foreground/5 hover:bg-red-500 hover:text-white transition-all"
-              aria-label="YouTube"
-            >
-              <FaYoutube className="w-6 h-6" />
-            </a>
-            <a
-              href="https://discord.com/users/chocorot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-md bg-[#5865F2]/10 text-[#5865F2] hover:bg-[#5865F2] hover:text-white transition-all"
-              aria-label="Discord"
-            >
-              <FaDiscord className="w-6 h-6" />
-            </a>
-          </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          {socialLinks.map((social) => (
+            <Button key={social.platform} variant="ghost" asChild>
+              <a href={social.href} target="_blank" rel="noopener noreferrer">
+                {platformNames(social.platform)}
+              </a>
+            </Button>
+          ))}
         </div>
       </div>
     </footer>
