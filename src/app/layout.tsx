@@ -1,45 +1,23 @@
 import type { Metadata } from "next";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/seo";
+import englishMessages from "../../messages/en.json";
 import "@chocorot/lcdesign/lcd.css";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.chocorot.net"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Chocorot | Creative Developer",
-    template: "%s | Chocorot"
+    default: englishMessages.Metadata.home.title,
+    template: `%s | ${SITE_NAME}`
   },
-  description: "Personal portfolio and home for experimental apps and creative coding projects by Chocorot.",
-  keywords: ["Creative Developer", "Software Engineer", "Hardware", "Arduino", "Next.js", "Portfolio", "Open Source", "Chocorot"],
-  authors: [{ name: "Chocorot", url: "https://www.chocorot.net" }],
-  creator: "Chocorot",
-  publisher: "Chocorot",
+  description: englishMessages.Metadata.home.description,
+  authors: [{ name: SITE_NAME, url: SITE_ORIGIN }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://www.chocorot.net",
-    siteName: "Chocorot",
-    title: "Chocorot | Creative Developer",
-    description: "Personal portfolio and home for experimental apps and creative coding projects by Chocorot.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Chocorot | Creative Developer",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Chocorot | Creative Developer",
-    description: "Personal portfolio and home for experimental apps and creative coding projects by Chocorot.",
-    images: ["/og-image.png"],
-    creator: "@Chocorot",
   },
   robots: {
     index: true,
@@ -54,17 +32,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      {
-        url: "/favicon-light.svg",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/favicon-dark.svg",
-        media: "(prefers-color-scheme: dark)",
-      },
+      { url: "/favicon-light.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/favicon-dark.svg", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: dark)" },
     ],
-    shortcut: "/favicon-light.svg",
-    apple: "/apple-touch-icon.png",
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
   },
   manifest: "/manifest.json",
 };

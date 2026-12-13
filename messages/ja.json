@@ -1,8 +1,8 @@
 {
   "Metadata": {
     "home": {
-      "title": "Chocorot | クリエイティブ・デベロッパー",
-      "description": "Chocorot による実験的なアプリやクリエイティブ・コーディングのプロジェクトを公開している個人ポートフォリオ。"
+      "title": "Chocorot｜ピクセル UI とブラウザツール",
+      "description": "React 向けのピクセル LCD キット「LCDesign」や、モールス信号の変換、色の変換、QR コードの手描きができるブラウザツールを作っています。"
     },
     "about": {
       "title": "私について | Chocorot",
@@ -10,15 +10,37 @@
     },
     "portfolio": {
       "title": "ポートフォリオ | Chocorot",
-      "description": "Chocorot によるオープンソースプロジェクト、ライブラリ、技術的な貢献のコレクション。"
+      "description": "ピクセル LCD 風の React コンポーネントライブラリ LCDesign と、Chocorot の GitHub 上のオープンソースプロジェクトを紹介します。"
     },
     "apps": {
       "title": "アプリ | Chocorot",
-      "description": "モールス信号からQR描画まで、実験的なアプリケーションやツールのコレクションを探索しましょう。"
+      "description": "モールス信号変換、QR コードの手描き、色変換、カウンター、円周率の閲覧ができる Chocorot のブラウザツールです。"
     },
     "websites": {
       "title": "ウェブサイト | Chocorot",
       "description": "モダンなウェブ技術で構築されたウェブサイトとデジタル体験のショーケース。"
+    },
+    "appDetails": {
+      "morse-beeper": {
+        "title": "モールス信号変換・再生ツール | Chocorot",
+        "description": "テキストをモールス信号に変換して音で再生できます。手動ビープで信号の送信も練習できます。"
+      },
+      "pi-display": {
+        "title": "円周率の最初の 1,000 桁 | Chocorot",
+        "description": "円周率の最初の 1,000 桁を表示し、数字をまとめてクリップボードにコピーできます。"
+      },
+      "clicker": {
+        "title": "オンライン手動カウンター | Chocorot",
+        "description": "ブラウザで回数やスコアをカウントできます。数値は使用中の端末に保存されます。"
+      },
+      "color-picker": {
+        "title": "HEX・RGB・HSL カラーピッカー | Chocorot",
+        "description": "色を選んでプレビューし、HEX、RGB、HSL の値をコピーできます。ランダムな色の生成にも対応しています。"
+      },
+      "q-art-scanner": {
+        "title": "QR コードの手描き・読み取りツール | Chocorot",
+        "description": "ピクセルのグリッドに QR コードを手描きしながら、読み取れるか確認できます。描いた作品は画像として保存できます。"
+      }
     },
     "socials": {
       "title": "SNS | Chocorot",
@@ -68,7 +90,7 @@
       "cta": "ショーケースを見る",
       "screen_label": "LCDesign プレビュー",
       "screen_status": "ショーケース準備完了",
-      "screen_cta": "スタート"
+      "screen_cta": "LCDesign を試す"
     }
   },
   "About": {

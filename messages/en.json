@@ -1,8 +1,8 @@
 {
   "Metadata": {
     "home": {
-      "title": "Chocorot | Creative Developer",
-      "description": "Personal portfolio and home for experimental apps and creative coding projects by Chocorot."
+      "title": "Chocorot | Pixel UI & Browser Tools",
+      "description": "I build LCDesign, a pixel LCD kit for React, and small browser tools for Morse code, color conversion, and drawing QR codes."
     },
     "about": {
       "title": "About | Chocorot",
@@ -10,15 +10,37 @@
     },
     "portfolio": {
       "title": "Portfolio | Chocorot",
-      "description": "A collection of open-source projects, libraries, and technical contributions by Chocorot."
+      "description": "Explore LCDesign, a pixel LCD component library for React, and Chocorot’s open-source projects on GitHub."
     },
     "apps": {
       "title": "Apps | Chocorot",
-      "description": "Explore a collection of experimental applications and tools, from Morse code to QR drawing."
+      "description": "Try Chocorot’s browser tools for Morse code, QR drawing, color conversion, counting, and exploring the digits of pi."
     },
     "websites": {
       "title": "Websites | Chocorot",
       "description": "Showcase of websites and digital experiences built with modern web technologies."
+    },
+    "appDetails": {
+      "morse-beeper": {
+        "title": "Morse Code Translator & Beeper | Chocorot",
+        "description": "Convert text to Morse code, play it as audio, or use the manual beeper to practice sending your own signals."
+      },
+      "pi-display": {
+        "title": "First 1,000 Digits of Pi | Chocorot",
+        "description": "Read the first 1,000 digits of pi and copy the full sequence to your clipboard."
+      },
+      "clicker": {
+        "title": "Online Tally Counter | Chocorot",
+        "description": "Use a browser tally counter to count repetitions or keep score. Your count stays saved on this device."
+      },
+      "color-picker": {
+        "title": "HEX, RGB & HSL Color Picker | Chocorot",
+        "description": "Pick a color, preview it, and copy its HEX, RGB, or HSL value. Generate a random color for a starting point."
+      },
+      "q-art-scanner": {
+        "title": "QR Code Drawing & Scanner | Chocorot",
+        "description": "Draw a QR code by hand on a pixel grid, check whether it can be decoded as you draw, and export your artwork as an image."
+      }
     },
     "socials": {
       "title": "Socials | Chocorot",
@@ -70,7 +92,7 @@
       "cta": "Explore the showcase",
       "screen_label": "LCDesign preview",
       "screen_status": "SHOWCASE READY",
-      "screen_cta": "START"
+      "screen_cta": "Try LCDesign"
     }
   },
   "About": {

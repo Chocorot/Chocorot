@@ -1,8 +1,8 @@
 {
   "Metadata": {
     "home": {
-      "title": "Chocorot | 创意开发者",
-      "description": "Chocorot 的个人作品集，展示实验性应用和创意编程项目。"
+      "title": "Chocorot｜像素界面与浏览器工具",
+      "description": "我开发了 React 像素 LCD 组件库 LCDesign，也做了一些能在浏览器里直接使用的小工具，包括摩尔斯电码转换、颜色转换和二维码绘制。"
     },
     "about": {
       "title": "关于 | Chocorot",
@@ -10,15 +10,37 @@
     },
     "portfolio": {
       "title": "作品集 | Chocorot",
-      "description": "Chocorot 的开源项目、库和技术贡献集合。"
+      "description": "了解 LCDesign 像素 LCD 风格的 React 组件库，并浏览 Chocorot 在 GitHub 上的开源项目。"
     },
     "apps": {
       "title": "应用 | Chocorot",
-      "description": "探索实验性应用和工具，从摩尔斯电码到 QR 绘画。"
+      "description": "试用 Chocorot 的浏览器工具，包括摩尔斯电码转换、二维码绘制、颜色转换、计数和圆周率查询。"
     },
     "websites": {
       "title": "网站 | Chocorot",
       "description": "使用现代 Web 技术构建的网站和数字体验展示。"
+    },
+    "appDetails": {
+      "morse-beeper": {
+        "title": "摩尔斯电码转换器与发声器 | Chocorot",
+        "description": "将文字转换成摩尔斯电码并播放声音，或使用手动发声器练习发送信号。"
+      },
+      "pi-display": {
+        "title": "圆周率的前 1,000 位数字 | Chocorot",
+        "description": "查看圆周率的前 1,000 位数字，并将整段数字复制到剪贴板。"
+      },
+      "clicker": {
+        "title": "在线计数器 | Chocorot",
+        "description": "在浏览器中记录次数或比分，计数结果会保存在当前设备上。"
+      },
+      "color-picker": {
+        "title": "HEX、RGB 和 HSL 颜色选择器 | Chocorot",
+        "description": "选择并预览颜色，然后复制其 HEX、RGB 或 HSL 数值。也可以随机生成一种颜色。"
+      },
+      "q-art-scanner": {
+        "title": "二维码绘制与扫描工具 | Chocorot",
+        "description": "在像素网格上手绘二维码，绘制时即可检查能否解码，也可将作品导出为图片。"
+      }
     },
     "socials": {
       "title": "社交 | Chocorot",
@@ -68,7 +90,7 @@
       "cta": "打开展示站",
       "screen_label": "LCDesign 预览",
       "screen_status": "展示站已就绪",
-      "screen_cta": "开始"
+      "screen_cta": "试用 LCDesign"
     }
   },
   "About": {

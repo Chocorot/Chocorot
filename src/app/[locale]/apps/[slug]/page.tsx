@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 import type { AbstractIntlMessages } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { Heading } from '@chocorot/lcdesign';
 import { APPS } from '@/lib/apps';
 import { AppDetailView } from '@/components/views/AppDetailView';
 import { AppTool } from '@/components/views/AppTool';
@@ -28,19 +30,17 @@ interface AppPageProps {
   }>;
 }
 
-export async function generateMetadata({ params }: AppPageProps) {
-  const { locale, slug } = await params;
+export async function generateMetadata({ params }: AppPageProps): Promise<Metadata> {
+  const { locale, slug }: Awaited<AppPageProps['params']> = await params;
   const app = APPS.find((a) => a.slug === slug);
   
-  if (!app) return {};
+  if (!app) notFound();
 
-  const t = await getTranslations({ locale });
-  const title = t(app.titleKey);
-  const description = t(app.descriptionKey);
+  const t = await getTranslations({ locale, namespace: 'Metadata.appDetails' });
 
   return generateLocalizedMetadata({
-    title: `${title} | Apps`,
-    description: description,
+    title: t(`${app.slug}.title`),
+    description: t(`${app.slug}.description`),
     path: `/apps/${slug}`,
     locale,
   });
@@ -56,11 +56,12 @@ export default async function AppPage({ params }: AppPageProps): Promise<ReactEl
 
   setRequestLocale(locale);
   const [messages, t] = await Promise.all([getMessages(), getTranslations()]);
+  const appTitle: string = t(appMetadata.titleKey);
   const appMessages: AbstractIntlMessages = {
     Common: messages.Common,
     Apps: {
       [appMetadata.messagesKey]: (messages.Apps as AbstractIntlMessages)[appMetadata.messagesKey],
-      [appMetadata.titleKey.slice('Apps.'.length)]: t(appMetadata.titleKey),
+      [appMetadata.titleKey.slice('Apps.'.length)]: appTitle,
     },
   };
 
@@ -71,9 +72,10 @@ export default async function AppPage({ params }: AppPageProps): Promise<ReactEl
         items={[
           { name: t('Navigation.home'), item: '/' },
           { name: t('Navigation.apps'), item: '/apps' },
-          { name: t(appMetadata.titleKey), item: `/apps/${slug}` }
+          { name: appTitle, item: `/apps/${slug}` }
         ]}
       />
+      <Heading level={1} className="sr-only">{appTitle}</Heading>
       <AppDetailView>
         <IntlProvider locale={locale} messages={appMessages} timeZone="Asia/Kuala_Lumpur">
           <AppTool slug={appMetadata.slug} />

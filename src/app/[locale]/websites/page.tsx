@@ -52,7 +52,7 @@ export default async function WebsitesPage({ params }: { params: Promise<{ local
               <Text>{t(`${website.key}.description`)}</Text>
               <div className="mt-auto">
                 <Button variant="primary" asChild className="site-touch">
-                  <a href={`http://${website.domain}`} target="_blank" rel="noopener noreferrer">
+                  <a href={`https://${website.domain}`} target="_blank" rel="noopener noreferrer">
                     {t('visit')} <PixelIcon name="external" />
                   </a>
                 </Button>

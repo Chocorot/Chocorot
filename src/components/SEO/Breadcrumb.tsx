@@ -1,9 +1,11 @@
 import React from 'react';
+import type { PublicPath } from '@/lib/public-paths';
+import { localizedUrl } from '@/lib/seo';
 import { JsonLd } from './JsonLd';
 
 interface BreadcrumbItem {
   name: string;
-  item: string;
+  item: PublicPath;
 }
 
 interface BreadcrumbProps {
@@ -13,7 +15,7 @@ interface BreadcrumbProps {
 
 /**
  * Breadcrumb component that injects JSON-LD for search engine rich results.
- * Each item should have a name and an absolute or site-relative URL.
+ * Each item uses its page's public path before the locale prefix.
  */
 export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, locale }) => {
   const jsonLd = {
@@ -23,9 +25,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, locale }) => {
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      "item": item.item.startsWith('http')
-        ? item.item
-        : `https://www.chocorot.net/${locale}${item.item === '/' ? '' : item.item}`,
+      "item": localizedUrl(item.item, locale),
     })),
   };
 

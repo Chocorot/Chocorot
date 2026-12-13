@@ -1,11 +1,13 @@
 import { APPS } from './apps';
 
-export const PUBLIC_PATHS: readonly string[] = [
+export type PublicPath = `/${string}`;
+
+export const PUBLIC_PATHS: readonly PublicPath[] = [
   '/',
   '/about',
   '/portfolio',
   '/apps',
   '/websites',
   '/socials',
-  ...APPS.map((app) => `/apps/${app.slug}`),
+  ...APPS.map((app): PublicPath => `/apps/${app.slug}`),
 ];

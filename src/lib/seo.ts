@@ -1,62 +1,57 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { routing } from '@/i18n/routing';
+import type { PublicPath } from '@/lib/public-paths';
 
-const BASE_URL = 'https://www.chocorot.net';
+export const SITE_ORIGIN: string = 'https://www.chocorot.net';
+export const SITE_NAME: string = 'Chocorot';
 
-export interface MetadataOptions {
+const OPEN_GRAPH_LOCALES: Readonly<Record<string, string>> = {
+  en: 'en_US',
+  zh: 'zh_CN',
+  ja: 'ja_JP',
+};
+
+interface MetadataOptions {
   title: string;
   description: string;
-  path: string;
+  path: PublicPath;
   locale: string;
-  ogImage?: string;
-  keywords?: string[];
 }
 
-export function generateLocalizedMetadata(options: MetadataOptions): Metadata {
-  const { title, description, path, locale, ogImage = '/og-image.png', keywords = [] } = options;
-  
-  // Clean up path (remove leading/trailing slashes for consistency)
-  const cleanPath = path.startsWith('/') ? path.substring(1) : path;
-  const canonicalPath = cleanPath ? `/${locale}/${cleanPath}` : `/${locale}`;
-  
-  // Construct language alternates including x-default
-  const languages: Record<string, string> = {};
-  routing.locales.forEach((l) => {
-    languages[l] = cleanPath ? `/${l}/${cleanPath}` : `/${l}`;
-  });
-  
-  // Google recommends x-default to be the default language or a language selector
-  languages['x-default'] = cleanPath ? `/${routing.defaultLocale}/${cleanPath}` : `/${routing.defaultLocale}`;
+export function localizedUrl(path: PublicPath, locale: string): string {
+  return `${SITE_ORIGIN}/${locale}${path === '/' ? '' : path}`;
+}
+
+export function languageAlternates(path: PublicPath): Record<string, string> {
+  return {
+    ...Object.fromEntries(routing.locales.map((locale) => [locale, localizedUrl(path, locale)])),
+    'x-default': localizedUrl(path, routing.defaultLocale),
+  };
+}
+
+export function generateLocalizedMetadata({ title, description, path, locale }: MetadataOptions): Metadata {
+  const canonical: string = localizedUrl(path, locale);
+  const imageUrl: string = `${SITE_ORIGIN}/og-image.jpg`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
-    keywords: [...keywords, "Chocorot", "Creative Developer"],
-    alternates: {
-      canonical: canonicalPath,
-      languages: languages,
-    },
+    alternates: { canonical, languages: languageAlternates(path) },
     openGraph: {
       title,
       description,
-      url: `${BASE_URL}${canonicalPath}`,
-      siteName: 'Chocorot',
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-      locale: locale === 'en' ? 'en_US' : locale === 'zh' ? 'zh_CN' : 'ja_JP',
+      url: canonical,
+      siteName: SITE_NAME,
+      images: [{ url: imageUrl, width: 1200, height: 630, type: 'image/jpeg', alt: SITE_NAME }],
+      locale: OPEN_GRAPH_LOCALES[locale],
+      alternateLocale: routing.locales.filter((language) => language !== locale).map((language) => OPEN_GRAPH_LOCALES[language]),
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [ogImage],
+      images: [{ url: imageUrl, alt: SITE_NAME }],
       creator: '@Chocorot',
     },
   };

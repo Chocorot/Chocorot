@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Heading, Text, Window } from '@chocorot/lcdesign';
-import { generateLocalizedMetadata } from '@/lib/seo';
+import { Button, Heading, PixelIcon, Text, Window } from '@chocorot/lcdesign';
+import { generateLocalizedMetadata, localizedUrl, SITE_NAME, SITE_ORIGIN } from '@/lib/seo';
+import { socialLinks } from '@/lib/social-links';
+import { IntentLink } from '@/components/atoms/IntentLink';
 import { Breadcrumb } from '@/components/SEO/Breadcrumb';
+import { JsonLd } from '@/components/SEO/JsonLd';
 import { PageHeader } from '@/components/molecules/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -38,6 +41,21 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <div className="site-stack">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          url: localizedUrl('/about', locale),
+          inLanguage: locale,
+          mainEntity: {
+            '@type': 'Person',
+            '@id': `${SITE_ORIGIN}/#person`,
+            name: SITE_NAME,
+            description: t('bio'),
+            sameAs: socialLinks.filter((link) => link.platform !== 'discord').map((link) => link.href),
+          },
+        }}
+      />
       <Breadcrumb
         locale={locale}
         items={[
@@ -66,6 +84,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ))}
           </div>
         </Window>
+      </div>
+      <div>
+        <Button asChild className="site-touch">
+          <IntentLink href="/websites">
+            {nt('websites')} <PixelIcon name="arrow-right" />
+          </IntentLink>
+        </Button>
       </div>
     </div>
   );

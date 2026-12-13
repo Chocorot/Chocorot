@@ -114,6 +114,8 @@ Firebase rollout, issue repeated GETs for the same localized URL and check `Cach
 `Vary`, and `Age` (when available), plus the corresponding HTML and router response types.
 Use Search Console field data for INP when the site has enough real-user traffic.
 
+See [Search and link previews](seo.md) for the metadata and sitemap checks.
+
 ## Known
 - `DEP0205 module.register() is deprecated`, printed once when dev or build starts: Next
   16.2 on Node 26 using an old Node API. Harmless; goes away with a Next update.

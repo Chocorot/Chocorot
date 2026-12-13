@@ -9,7 +9,6 @@ import { Footer } from "@/components/molecules/Footer";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
-import { JsonLd } from "@/components/SEO/JsonLd";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SiteDisplay } from "@/components/lcd/SiteDisplay";
 import { DisplayBootScript } from "@/components/lcd/DisplayBootScript";
@@ -51,20 +50,6 @@ export default async function LocaleLayout({
     >
       <body suppressHydrationWarning>
         <IntlProvider locale={locale} messages={messages} timeZone="Asia/Kuala_Lumpur">
-          <JsonLd
-            data={{
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "name": "Chocorot",
-              "url": "https://www.chocorot.net",
-              "jobTitle": "Creative Developer",
-              "sameAs": [
-                "https://github.com/Chocorot",
-                "https://youtube.com/@Chocorot"
-              ],
-              "description": "Personal portfolio and home for experimental apps and creative coding projects by Chocorot."
-            }}
-          />
           <SiteDisplay bootScript={<DisplayBootScript />}>
             <Navbar />
             <main className="site-frame flex min-w-0 grow flex-col py-8 md:py-12">
