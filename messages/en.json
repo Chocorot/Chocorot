@@ -115,7 +115,7 @@
     "beeper": "Morse Beeper",
     "beeper_desc": "Translate text to Morse code and listen to the signal.",
     "pi": "Value of Pi",
-    "pi_desc": "Explore the first 1,000 digits of the transcendental number π.",
+    "pi_desc": "Explore the first 1,000 digits of pi.",
     "clicker": "Clicker Counter",
     "clicker_desc": "A satisfying interactive clicker to track your speed.",
     "color_picker": "Color Studio",

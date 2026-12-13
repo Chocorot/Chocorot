@@ -16,16 +16,16 @@ export function ProjectCard({ repo, noDescription }: ProjectCardProps): ReactEle
   return (
     <Card interactive asChild>
       <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
-        <CardBody>
+        <CardBody className="h-full">
           <div className="flex h-full flex-col gap-3">
             <div className="flex items-start justify-between gap-2">
-              <Heading level={2}>{repo.name}</Heading>
-              <PixelIcon name="external" />
+              <Heading level={3} className="min-w-0 wrap-anywhere">{repo.name}</Heading>
+              <PixelIcon name="external" className="shrink-0" />
             </div>
-            <Text>{repo.description || noDescription}</Text>
+            <Text className="wrap-anywhere">{repo.description || noDescription}</Text>
             <Separator variant="dotted" className="mt-auto" />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
                 {repo.language && <Badge>{repo.language}</Badge>}
                 <span className="flex items-center gap-1">
                   <PixelIcon name="star" /> {repo.stargazers_count}

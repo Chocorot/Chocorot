@@ -10,8 +10,8 @@ export function Footer(): ReactElement {
   return (
     <footer className="mt-auto w-full">
       <Separator variant="dither" />
-      <div className="mx-auto flex w-full max-w-320 flex-col items-center gap-6 px-4 py-8 md:flex-row md:justify-between">
-        <div className="flex flex-col items-center gap-1 md:items-start">
+      <div className="site-frame flex flex-col items-start gap-4 py-6 md:flex-row md:items-center md:justify-between md:py-8">
+        <div className="flex flex-col gap-1">
           <Text>
             <strong>CHOCOROT</strong>
           </Text>
@@ -20,9 +20,9 @@ export function Footer(): ReactElement {
             © {new Date().getFullYear()} {t('all_rights')}
           </Text>
         </div>
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex flex-wrap gap-2">
           {socialLinks.map((social) => (
-            <Button key={social.platform} variant="ghost" asChild>
+            <Button key={social.platform} variant="ghost" asChild className="site-touch">
               <a href={social.href} target="_blank" rel="noopener noreferrer">
                 {platformNames(social.platform)}
               </a>

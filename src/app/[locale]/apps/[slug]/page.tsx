@@ -1,7 +1,11 @@
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import type { ReactElement } from 'react';
+import type { AbstractIntlMessages } from 'next-intl';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { APPS } from '@/lib/apps';
 import { AppDetailView } from '@/components/views/AppDetailView';
+import { AppTool } from '@/components/views/AppTool';
+import { IntlProvider } from '@/components/Providers';
 import { generateLocalizedMetadata } from '@/lib/seo';
 import { Breadcrumb } from '@/components/SEO/Breadcrumb';
 import { routing } from '@/i18n/routing';
@@ -42,27 +46,39 @@ export async function generateMetadata({ params }: AppPageProps) {
   });
 }
 
-export default async function AppPage({ params }: AppPageProps) {
-  const { locale, slug } = await params;
+export default async function AppPage({ params }: AppPageProps): Promise<ReactElement> {
+  const { locale, slug }: Awaited<AppPageProps['params']> = await params;
   
   const appMetadata = APPS.find((a) => a.slug === slug);
   if (!appMetadata) {
     notFound();
   }
 
-  const t = await getTranslations({ locale });
-  const nt = await getTranslations({ locale, namespace: 'Navigation' });
+  setRequestLocale(locale);
+  const [messages, t] = await Promise.all([getMessages(), getTranslations()]);
+  const appMessages: AbstractIntlMessages = {
+    Common: messages.Common,
+    Apps: {
+      [appMetadata.messagesKey]: (messages.Apps as AbstractIntlMessages)[appMetadata.messagesKey],
+      [appMetadata.titleKey.slice('Apps.'.length)]: t(appMetadata.titleKey),
+    },
+  };
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <Breadcrumb 
+    <>
+      <Breadcrumb
+        locale={locale}
         items={[
-          { name: nt('home'), item: '/' },
-          { name: nt('apps'), item: '/apps' },
+          { name: t('Navigation.home'), item: '/' },
+          { name: t('Navigation.apps'), item: '/apps' },
           { name: t(appMetadata.titleKey), item: `/apps/${slug}` }
-        ]} 
+        ]}
       />
-      <AppDetailView slug={slug} />
-    </div>
+      <AppDetailView>
+        <IntlProvider locale={locale} messages={appMessages} timeZone="Asia/Kuala_Lumpur">
+          <AppTool slug={appMetadata.slug} />
+        </IntlProvider>
+      </AppDetailView>
+    </>
   );
 }

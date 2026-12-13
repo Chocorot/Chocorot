@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
-import type { ReactElement } from 'react';
+import type { ChangeEvent, ReactElement } from 'react';
 import jsQR from 'jsqr';
 import { useTranslations } from 'next-intl';
 import {
@@ -12,11 +12,10 @@ import {
   DialogClose,
   DialogContent,
   DialogTrigger,
+  Field,
   Heading,
   PixelIcon,
-  Tabs,
-  TabsList,
-  TabsTrigger,
+  Select,
   Text,
   Window,
 } from '@chocorot/lcdesign';
@@ -104,16 +103,16 @@ export function QArtScanner(): ReactElement {
 
   return (
     <Window title={t('title')}>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-5 md:gap-8">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <Text className="site-muted">{t('subtitle')}</Text>
           <div className="flex flex-wrap items-center gap-2">
-            <Button onClick={handleExport}>
+            <Button onClick={handleExport} className="site-touch">
               <PixelIcon name="download" /> {t('export_image')}
             </Button>
             <Dialog>
               <DialogTrigger asChild>
-                <Button variant="ghost">
+                <Button variant="ghost" className="site-touch">
                   <PixelIcon name="trash" /> {t('clear_canvas')}
                 </Button>
               </DialogTrigger>
@@ -133,15 +132,21 @@ export function QArtScanner(): ReactElement {
           </div>
         </div>
 
-        <Tabs value={String(version.id)} onValueChange={selectVersion}>
-          <TabsList aria-label={t('version_picker')}>
-            {QR_VERSIONS.map((option) => (
-              <TabsTrigger key={option.id} value={String(option.id)}>
-                {t('version', { number: option.id })}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+        <div className="self-start">
+          <Field label={t('version_picker')}>
+            <Select
+              value={String(version.id)}
+              onChange={(event: ChangeEvent<HTMLSelectElement>) => selectVersion(event.currentTarget.value)}
+              className="site-touch"
+            >
+              {QR_VERSIONS.map((option) => (
+                <option key={option.id} value={String(option.id)}>
+                  {t('version', { number: option.id })}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        </div>
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
           <QRCanvas ref={canvasRef} key={version.id} size={version.size} onDataChange={handleDataChange} />

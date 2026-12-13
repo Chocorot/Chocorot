@@ -8,13 +8,14 @@ interface BreadcrumbItem {
 
 interface BreadcrumbProps {
   items: BreadcrumbItem[];
+  locale: string;
 }
 
 /**
  * Breadcrumb component that injects JSON-LD for search engine rich results.
  * Each item should have a name and an absolute or site-relative URL.
  */
-export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
+export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, locale }) => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -22,7 +23,9 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      "item": item.item.startsWith('http') ? item.item : `https://www.chocorot.net${item.item}`,
+      "item": item.item.startsWith('http')
+        ? item.item
+        : `https://www.chocorot.net/${locale}${item.item === '/' ? '' : item.item}`,
     })),
   };
 

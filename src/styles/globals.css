@@ -19,6 +19,7 @@ html[data-lcd-mode] {
 /* One LCD pixel: 2 px on phones, 3 px from 900 px wide (dot grid shows at 3+). */
 .site-screen {
   --lcd-px: 2px;
+  --site-frame-width: calc(var(--lcd-px) * 336);
 }
 
 @media (min-width: 900px) {
@@ -33,22 +34,128 @@ html[data-lcd-mode] {
   flex-direction: column;
 }
 
+.site-frame {
+  width: 100%;
+  max-width: var(--site-frame-width);
+  margin-inline: auto;
+  padding-inline: calc(var(--lcd-px) * 8);
+}
+
+.site-stack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: calc(var(--lcd-px) * 7);
+}
+
+.site-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--lcd-px) * 5);
+}
+
+@media (min-width: 768px) {
+  .site-stack { gap: calc(var(--lcd-px) * 10); }
+  .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+
+@media (min-width: 1200px) {
+  .site-screen { --site-frame-width: calc(var(--lcd-px) * 400); }
+  .site-stack { gap: calc(var(--lcd-px) * 12); }
+  .site-grid { gap: calc(var(--lcd-px) * 8); }
+  .site-repositories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .site-root a:not([class]) {
   color: inherit;
   text-underline-offset: calc(var(--lcd-px) * 2);
 }
 
 /* ---- Nav ---- */
+.site-nav {
+  background-color: var(--lcd-bg);
+  border-bottom: var(--lcd-px) solid var(--lcd-on);
+}
+
 .site-cursor {
   display: inline-block;
   width: calc(var(--lcd-px) * 7);
 }
 
-/* Narrow bar (the package's NavBar container, same point where links fold into Menu):
-   the display and language menus show only their icons. */
-@container lcd-navbar (max-width: 32em) {
+.site-nav > .lcd-menubar {
+  max-width: var(--site-frame-width);
+  margin-inline: auto;
+  padding-inline: calc(var(--lcd-px) * 3);
+  border-bottom: 0;
+}
+
+@container lcd-navbar (width > 42em) {
+  .site-nav > .lcd-menubar {
+    --lcd-menubar-pad-x: 3;
+    padding-inline: calc(var(--lcd-px) * 6);
+  }
+}
+
+@media (min-width: 900px) {
+  @container lcd-navbar (width > 42em) {
+    .site-nav > .lcd-menubar {
+      --lcd-menubar-pad-x: 5;
+      --lcd-menubar-pad-y: 5;
+      display: grid;
+      grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+      column-gap: calc(var(--lcd-px) * 6);
+    }
+
+    .site-nav .lcd-menubar__brand {
+      justify-self: start;
+    }
+
+    .site-nav .lcd-menubar__links {
+      gap: calc(var(--lcd-px) * 4);
+    }
+
+    .site-nav .lcd-menubar__end {
+      justify-self: end;
+      margin-inline-start: 0;
+      gap: calc(var(--lcd-px) * 2);
+      padding-inline-start: calc(var(--lcd-px) * 4);
+      border-inline-start: var(--lcd-px) dotted var(--lcd-mid);
+    }
+  }
+
+  /* Keep page names spaced on smaller desktops before revealing settings labels. */
+  @container lcd-navbar (42em < width < 50em) {
+    .site-nav-label {
+      display: none;
+    }
+  }
+}
+
+/* Five links plus the mode and language labels need more room than the package default. */
+@container lcd-navbar (max-width: 42em) {
+  .site-nav[data-collapse="auto"] .lcd-menubar__links {
+    display: none;
+  }
+  .site-nav .lcd-navbar__menu {
+    display: block;
+    margin-left: auto;
+  }
   .site-nav-label {
     display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .site-touch.lcd-btn,
+  .site-touch.lcd-select > select,
+  .site-nav .lcd-menubar__end > .lcd-menubar__trigger {
+    min-height: calc(var(--lcd-px) * 22);
+  }
+  .site-touch.lcd-btn[data-icon="true"],
+  .site-nav .lcd-menubar__end > .lcd-menubar__trigger {
+    min-width: calc(var(--lcd-px) * 22);
+    justify-content: center;
   }
 }
 

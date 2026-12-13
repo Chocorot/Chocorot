@@ -7,12 +7,14 @@ import { LCDesignFeature } from './LCDesignFeature';
 import { ProjectCard } from './ProjectCard';
 
 export async function Portfolio(): Promise<ReactElement> {
-  const repos = await getRepositories('Chocorot');
-  const nt = await getTranslations('Navigation');
-  const t = await getTranslations('Portfolio');
+  const [repos, nt, t] = await Promise.all([
+    getRepositories('Chocorot'),
+    getTranslations('Navigation'),
+    getTranslations('Portfolio'),
+  ]);
 
   return (
-    <div className="flex w-full max-w-360 flex-col gap-10">
+    <div className="site-stack">
       <PageHeader title={nt('portfolio')} subtitle={t('title_desc')} />
 
       <LCDesignFeature />
@@ -22,7 +24,7 @@ export async function Portfolio(): Promise<ReactElement> {
           {t('repos_title')}
         </Heading>
         {repos.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="site-grid site-repositories">
             {repos.map((repo) => (
               <ProjectCard key={repo.id} repo={repo} noDescription={t('no_description')} />
             ))}

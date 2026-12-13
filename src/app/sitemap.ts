@@ -1,22 +1,16 @@
 import { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
-import { APPS } from '@/lib/apps';
+import { PUBLIC_PATHS } from '@/lib/public-paths';
 
 const BASE_URL = 'https://www.chocorot.net';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const locales = routing.locales;
   
-  // Base paths to index
-  const basePaths = ['', '/about', '/portfolio', '/apps', '/websites', '/socials'];
-  
-  // Dynamic app paths
-  const appPaths = APPS.map(app => `/apps/${app.slug}`);
-  
-  const allPaths = [...basePaths, ...appPaths];
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
-  allPaths.forEach((path) => {
+  PUBLIC_PATHS.forEach((publicPath) => {
+    const path: string = publicPath === '/' ? '' : publicPath;
     locales.forEach((locale) => {
       const url = `${BASE_URL}/${locale}${path}`;
       
@@ -33,7 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: new Date(),
         changeFrequency: path === '' ? 'daily' : 'weekly',
         priority: path === '' ? 1 : path.startsWith('/apps') ? 0.7 : 0.8,
-        // @ts-ignore - next-intl pattern for alternates in sitemap
         alternates: {
           languages: languages,
         },

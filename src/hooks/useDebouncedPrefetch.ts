@@ -23,10 +23,23 @@ export function useDebouncedPrefetch(): DebouncedPrefetch {
 
   const startPrefetch = (href: string): void => {
     cancelPrefetch();
-    timeoutRef.current = setTimeout(() => router.prefetch(href), PREFETCH_DELAY_MS);
+    timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
+      if (mayPrefetch()) router.prefetch(href);
+    }, PREFETCH_DELAY_MS);
   };
 
   useEffect(() => cancelPrefetch, []);
 
   return { startPrefetch, cancelPrefetch };
+}
+
+interface NetworkInformation {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+export function mayPrefetch(): boolean {
+  const { connection }: Navigator & { connection?: NetworkInformation } = navigator;
+  return !connection?.saveData && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
 }

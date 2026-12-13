@@ -9,9 +9,9 @@ interface PageHeaderProps {
 /** Page title and optional one-line intro, the same on every page. */
 export function PageHeader({ title, subtitle }: PageHeaderProps): ReactElement {
   return (
-    <header className="flex flex-col items-center gap-3 text-center">
+    <header className="flex min-w-0 flex-col items-start gap-2 wrap-anywhere">
       <Heading level={1}>{title}</Heading>
-      {subtitle && <Text className="site-muted">{subtitle}</Text>}
+      {subtitle && <Text className="site-muted max-w-240">{subtitle}</Text>}
     </header>
   );
 }

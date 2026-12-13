@@ -13,6 +13,7 @@ export interface Repository {
 export async function getRepositories(username: string): Promise<Repository[]> {
   try {
     const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`, {
+      signal: AbortSignal.timeout(5000),
       next: { revalidate: 3600 } // Cache for 1 hour
     });
     

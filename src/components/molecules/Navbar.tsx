@@ -12,12 +12,12 @@ import {
   PixelIcon,
 } from '@chocorot/lcdesign';
 import type { LCDMode, PixelIconName } from '@chocorot/lcdesign';
-import { Link, usePathname, useRouter } from '@/i18n/routing';
+import { usePathname, useRouter } from '@/i18n/routing';
 import { routing } from '@/i18n/routing';
 import { displayModes } from '@/lib/display-settings';
 import { updateDisplaySettings, useDisplaySettings } from '@/lib/use-display-settings';
-import { useDebouncedPrefetch } from '@/hooks/useDebouncedPrefetch';
 import { ChoiceItem } from '@/components/lcd/ChoiceItem';
+import { IntentLink } from '@/components/atoms/IntentLink';
 
 type PageKey = 'home' | 'about' | 'apps' | 'portfolio' | 'socials';
 
@@ -122,14 +122,14 @@ function LanguageMenu(): ReactElement {
 export function Navbar(): ReactElement {
   const t = useTranslations('Navigation');
   const pathname = usePathname();
-  const { startPrefetch, cancelPrefetch } = useDebouncedPrefetch();
-
   return (
     <NavBar
+      className="site-nav"
+      label={t('menu')}
       menuLabel={t('menu')}
       brand={
         <NavBrand asChild>
-          <Link href="/">CHOCOROT</Link>
+          <IntentLink href="/">CHOCOROT</IntentLink>
         </NavBrand>
       }
       end={
@@ -141,9 +141,9 @@ export function Navbar(): ReactElement {
     >
       {sitePages.map((page) => (
         <NavLink key={page.href} asChild isCurrent={isCurrentPage(pathname, page.href)}>
-          <Link href={page.href} onMouseEnter={() => startPrefetch(page.href)} onMouseLeave={cancelPrefetch}>
+          <IntentLink href={page.href}>
             {t(page.key)}
-          </Link>
+          </IntentLink>
         </NavLink>
       ))}
     </NavBar>

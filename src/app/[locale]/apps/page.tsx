@@ -1,4 +1,5 @@
-import { getTranslations } from 'next-intl/server';
+import type { ReactElement } from 'react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AppsView } from '@/components/views/AppsView';
 import { generateLocalizedMetadata } from '@/lib/seo';
 import { Breadcrumb } from '@/components/SEO/Breadcrumb';
@@ -15,19 +16,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default async function AppsPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export default async function AppsPage({ params }: { params: Promise<{ locale: string }> }): Promise<ReactElement> {
+  const { locale }: { locale: string } = await params;
+  setRequestLocale(locale);
   const nt = await getTranslations({ locale, namespace: 'Navigation' });
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <Breadcrumb 
+    <>
+      <Breadcrumb
+        locale={locale}
         items={[
           { name: nt('home'), item: '/' },
           { name: nt('apps'), item: '/apps' }
-        ]} 
+        ]}
       />
       <AppsView />
-    </div>
+    </>
   );
 }

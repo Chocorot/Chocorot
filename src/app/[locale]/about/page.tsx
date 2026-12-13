@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
-import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Heading, Text, Window } from '@chocorot/lcdesign';
 import { generateLocalizedMetadata } from '@/lib/seo';
 import { Breadcrumb } from '@/components/SEO/Breadcrumb';
@@ -32,13 +31,15 @@ const hobbies: readonly Hobby[] = [
   { labelKey: 'tech', valueKey: 'ai' },
 ];
 
-export default function AboutPage(): ReactElement {
-  const t = useTranslations('About');
-  const nt = useTranslations('Navigation');
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }): Promise<ReactElement> {
+  const { locale }: { locale: string } = await params;
+  setRequestLocale(locale);
+  const [t, nt] = await Promise.all([getTranslations('About'), getTranslations('Navigation')]);
 
   return (
-    <div className="flex w-full max-w-320 flex-col gap-10">
+    <div className="site-stack">
       <Breadcrumb
+        locale={locale}
         items={[
           { name: nt('home'), item: '/' },
           { name: nt('about'), item: '/about' }
@@ -46,7 +47,7 @@ export default function AboutPage(): ReactElement {
       />
       <PageHeader title={t('title')} subtitle={t('bio')} />
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="site-grid">
         <Window title={t('software.title')}>
           <Text>{t('software.skills')}</Text>
         </Window>

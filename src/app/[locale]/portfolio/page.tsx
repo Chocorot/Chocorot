@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
-import { Suspense } from 'react';
-import { useTranslations } from 'next-intl';
-import { Spinner, Text } from '@chocorot/lcdesign';
 import { Portfolio } from '@/features/portfolio/Portfolio';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { generateLocalizedMetadata } from '@/lib/seo';
 import { Breadcrumb } from '@/components/SEO/Breadcrumb';
+
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -20,26 +19,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default function PortfolioPage(): ReactElement {
-  const t = useTranslations('Portfolio');
-  const nt = useTranslations('Navigation');
+export default async function PortfolioPage({ params }: { params: Promise<{ locale: string }> }): Promise<ReactElement> {
+  const { locale }: { locale: string } = await params;
+  setRequestLocale(locale);
+  const nt = await getTranslations('Navigation');
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <Breadcrumb 
+    <>
+      <Breadcrumb
+        locale={locale}
         items={[
           { name: nt('home'), item: '/' },
           { name: nt('portfolio'), item: '/portfolio' }
-        ]} 
+        ]}
       />
-      <Suspense fallback={
-        <div className="flex flex-col items-center gap-4 py-20">
-          <Spinner label={t('loading_repos')} />
-          <Text className="site-muted">{t('loading_repos')}</Text>
-        </div>
-      }>
-        <Portfolio />
-      </Suspense>
-    </div>
+      <Portfolio />
+    </>
   );
 }

@@ -25,8 +25,12 @@ Its rules are in `node_modules/@chocorot/lcdesign/docs/design-rules.md` (shipped
   (`useSyncExternalStore` with a server snapshot of `true`). Switching language remounts the
   locale layout on the client; a client-created `<script>` never runs and React warns
   ("Encountered a script tag"). The mode is already in memory then, so no script is needed.
-- **Footer below the fold.** `<main>` in `src/app/[locale]/layout.tsx` is `min-h-dvh`, so on
-  short pages the footer only shows after scrolling.
+- **Shared layout.** The navigation, main content, and footer share a centered content width.
+  The shell fills the viewport as a flex column so the footer sits at the bottom of short
+  pages and follows the content on longer pages. Home uses a single compact `Window`.
+  Directory pages share left-aligned headings and one-column card grids on phones. Two
+  columns start at 768 CSS px. At 1200 CSS px, the frame widens and the grids gain more
+  space between cards. The repository grid adds a third column at the same width.
 - **Outside the locale layout** (`src/app/not-found.tsx`, `global-error.tsx`, `auth-demo`):
   `StandaloneScreen` gives them their own `<html>`, Navy in the default mode. English only.
 - **Font.** Comes from the package's CSS (subset Monocraft). The locale layout preloads
@@ -45,20 +49,22 @@ Its rules are in `node_modules/@chocorot/lcdesign/docs/design-rules.md` (shipped
 - Nav (`src/components/molecules/Navbar.tsx`): brand | page links (Home, Portfolio, About,
   Apps, Socials) | Mode + Language menus. The Mode trigger shows the current mode's icon
   (sun, moon for dark; system shows the sun).
-  Links are `NavLink asChild` around next-intl `Link`, with `useDebouncedPrefetch` (80 ms hover
-  prefetch, `src/hooks/useDebouncedPrefetch.ts`). When the bar is narrow (under 32em, i.e.
-  phones) the package's `NavBar` folds the links into its own Menu button (`menuLabel` is
-  translated); there is no site-made phone menu. At the same container width
-  (`@container lcd-navbar`) the Mode and Language triggers drop their text and show only
-  the sun-or-moon / globe icon (`.site-nav-label`), so the bar fits on one line.
+  The site switches to the package's built-in Menu at 42em of navbar width. Above that
+  threshold on desktop, the brand and settings sit on either side of the page links,
+  which have their own gaps and larger click areas. The settings group has a dotted
+  divider. On 3 px displays, settings labels appear at 50em so narrower windows can show
+  the five page links with icon-only settings. Coarse pointers get larger touch targets.
 - Portfolio (`src/features/portfolio/`): `LCDesignFeature` on top (pitch, a small teaser
   `LCDScreen`, links to the showcase lcdesign.chocorot.net, GitHub and npm), then the GitHub
-  repositories grid. Copy is in `Portfolio.lcdesign.*`.
+  repositories grid. Links precede the teaser in reading order. The teaser uses a
+  nested flow screen so its height comes from server-rendered content. Copy is in
+  `Portfolio.lcdesign.*`.
 - Real colour only where it is the content: the colour picker swatch and the Q-art drawing
   (true black on white, it has to scan). Both sit in an LCD frame (`.site-swatch`).
+  The QR version uses the package's native `Select` so every version fits on small screens.
 
 ## Package
-From npm: `"@chocorot/lcdesign": "^1.0.2"` (public, no token needed). It is source-only
+From npm: `"@chocorot/lcdesign": "^1.0.3"` (public, no token needed). It is source-only
 (TS + CSS), so `next.config.ts` lists it in `transpilePackages`. To try unreleased LCDesign
 changes locally, temporarily use `file:../LCDesign` and set `turbopack.root` to the parent
 folder (Turbopack doesn't resolve files outside its root); never commit that.
@@ -67,8 +73,47 @@ dev server's persistent cache keeps the old root, and `npm run dev` then fails o
 file with `Can't resolve 'tailwindcss' in '<parent folder>'`, respawning workers in a loop
 (each prints a DEP0205 warning).
 
+## Rendering, cache, and navigation
+
+- The 33 public pages are prerendered. The locale comes from validated route params
+  and `setRequestLocale`; Portfolio refreshes on the server hourly. Its GitHub request
+  times out after five seconds and the page still shows the featured project if GitHub
+  is unavailable.
+- `src/lib/public-paths.ts` drives the sitemap, English redirects, and Firebase cache
+  allowlist. The English, Chinese, and Japanese URLs remain canonical. Unprefixed public
+  URLs permanently redirect to English. Unmatched paths under a supported locale
+  internally rewrite to its prerendered 404 so Next's static parameter guard can serve
+  the localized error. Other unknown paths use the standalone 404.
+- The public pages send `public, max-age=0, s-maxage=300` so eligible responses can
+  be cached by Firebase App Hosting for five minutes. Next owns the hashed asset
+  headers and the `Vary` headers for HTML and router responses. Keep the router's
+  `_rsc` query parameter when checking or configuring cache keys.
+- `IntentLink` prefetches after 80 ms of hover or keyboard focus. On touch, Home can
+  prefetch its Portfolio action two seconds after load during an idle callback. Prefetch
+  respects Save-Data and skips 3G and slower when the browser exposes network information.
+- Site-wide client translations cover navigation and errors. Individual tools get their
+  own messages and JS chunks. Firebase Auth is scoped to `/auth-demo`.
+- A Lighthouse trace showed that the pi card's Greek glyph pulled the full Monocraft
+  font into the English Apps page. Its description spells out pi so the index can
+  use the existing core font subset.
+
+## Performance checks
+
+Run `npm run build` and `npm run start` to benchmark the production server. Run the following
+three times for each of `/en`, `/en/portfolio`, `/en/apps`, and `/en/apps/q-art-scanner`, with
+the same Chrome version and settings on each build:
+
+```sh
+npx --yes lighthouse@13.8.0 http://localhost:3000/en --only-categories=performance --chrome-flags="--headless" --output=json --output-path=./report.json
+```
+
+Keep reports outside the repo or rename the output for each run. Compare median score, LCP,
+CLS, server response time, and script transfer. In a production browser session, check the
+network waterfall for route payloads before and after hover, focus, or touch on Home. After a
+Firebase rollout, issue repeated GETs for the same localized URL and check `Cache-Control`,
+`Vary`, and `Age` (when available), plus the corresponding HTML and router response types.
+Use Search Console field data for INP when the site has enough real-user traffic.
+
 ## Known
 - `DEP0205 module.register() is deprecated`, printed once when dev or build starts: Next
   16.2 on Node 26 using an old Node API. Harmless; goes away with a Next update.
-- Locale pages build as dynamic (`ƒ`), not static: no page calls next-intl's
-  `setRequestLocale`, so next-intl reads request headers. This predates the LCD change.
