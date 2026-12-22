@@ -1,7 +1,6 @@
 # This is Chocorot
 I made [LCDesign](https://lcdesign.chocorot.net).<br>
 I made [ChocoMail](https://mail.chocorot.net).<br>
-I made [ChocoAI](https://ai.chocorot.net).<br>
 I made [ChocoHost](https://status.chocorot.net).<br>
 I like to do silly things.<br>
 And here is [my website](https://www.chocorot.net/)
